@@ -19,7 +19,9 @@ description: "Karar verme ve yön seçimi seansı (~%80 netlikte durur). Kullan�
 2. Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.); araç varken sohbetle sessizce değiştirme. `AskUserQuestion` çağrı başına 1–4 soru alır (`elicitation` tek soru / tek seçim); cephe aracın limitini aşarsa grafiği ilerletmeden ardışık formlara böl. Yalnızca araç yoksa ya da çağrı hata verirse numaralı düz metin kullan.
 3. **Seçim tipi ve kart alanları:**
    - Birden fazla yanıt geçerliyse (kapsam, kanal, kriter vb.) **`multiSelect: true`** kullan ve seçenekleri birlikte seçilebilir kur; yalnızca tek yön seçilecekse **`multiSelect: false`** ve birbirini dışlayan seçenekler kur.
-   - Her soruda 2–4 somut seçenek ver (`AskUserQuestion` için `header` ≤ 12 karakter; `label` 1–5 kelime, önerilen ilk sırada ve sonunda `(Rec.)`). Pratik **tradeoff** açıklamasını `label` içine değil `description` alanına yaz. El ile `"Diğer/Other"` ekleme (araç otomatik verir); `preview` yalnızca `multiSelect: false` iken kullan.
+   - Her soruda 2–4 somut seçenek ver (`AskUserQuestion` için `header` ≤ 12 karakter; `label` 1–5 kelime).
+   - **Zorunlu `(Rec.)`:** Her soruda önerilen veya bağlama göre en makul varsayılan seçeneği **ilk sıraya** koy ve `label` sonuna mutlaka `(Rec.)` ekle. Pratik **tradeoff** açıklamasını `label` içine değil `description` alanına yaz.
+   - El ile `"Diğer/Other"` ekleme (araç otomatik verir); `preview` yalnızca `multiSelect: false` iken kullan.
 4. Kullanıcı yanıtladıktan sonra grafiği güncelle, hangi dalların artık açıldığını belirt ve netliği yeniden değerlendir.
 
 Süreç onayını, o onaya bağlı sorularla birleştirme. Bağımlı kararları sıradan bir ankete dönüştürüp düzleştirme.
