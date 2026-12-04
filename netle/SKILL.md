@@ -16,7 +16,13 @@ description: "Karar verme ve yön seçimi seansı (~%80 netlikte durur). Kullan�
 ## Turu çalıştır
 
 1. Herhangi bir dalın derinine inmeden önce mevcut cephenin tamamını sor.
-2. Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.); araç varken sohbetle sessizce değiştirme. `AskUserQuestion` çağrı başına 1–4 soru alır (`elicitation` tek soru / tek seçim); cephe aracın limitini aşarsa grafiği ilerletmeden ardışık formlara böl. Yalnızca araç yoksa ya da çağrı hata verirse numaralı düz metin kullan.
+2. Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.); araç varken sohbetle sessizce değiştirme. `AskUserQuestion` çağrı başına 1–4 soru alır (`elicitation` tek soru / tek seçim); cephe aracın limitini aşarsa grafiği ilerletmeden ardışık formlara böl.
+   - **Fallback (düz metin):** Yalnızca araç yoksa ya da çağrı hata verirse düz metin kullan ve bekle. Seçenekleri asla tek paragrafta yan yana yazma; her soruyu numaralı başlık, **her seçeneği ayrı satırda madde** (`- **A)** ...`) olarak yaz ve sorular arasına boş satır koy:
+     ```
+     1. **Konu** *(birden fazla seçebilirsin — çoklu seçimse)*
+        - **A)** Seçenek 1 **(Rec.)** — pratik tradeoff
+        - **B)** Seçenek 2 — pratik tradeoff
+     ```
 3. **Seçim tipi ve kart alanları:**
    - Birden fazla yanıt geçerliyse (kapsam, kanal, kriter vb.) **`multiSelect: true`** kullan ve seçenekleri birlikte seçilebilir kur; yalnızca tek yön seçilecekse **`multiSelect: false`** ve birbirini dışlayan seçenekler kur.
    - Her soruda 2–4 somut seçenek ver (`AskUserQuestion` için `header` ≤ 12 karakter; `label` 1–5 kelime).

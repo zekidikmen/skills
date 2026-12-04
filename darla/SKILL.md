@@ -17,7 +17,12 @@ Görevi bir tasarım ağacı olarak haritala. Ağaçla tur tur çalış.
   - **Tekli vs çoklu seçim (`multiSelect`):** Kapsam, özellik, kanal, kriter gibi birden fazla cevabın doğru olabileceği sorularda **`multiSelect: true`** kullan ve seçenekleri birlikte seçilebilir yaz. Yalnızca tek yön seçilecekse **`multiSelect: false`** ve birbirini dışlayan seçenekler kur.
   - **Alan disiplini (`AskUserQuestion`):** `header` en fazla 12 karakter. Her soruda 2–4 seçenek ver; `label` 1–5 kelime kısa kalsın, önerilen ilk sırada ve sonunda `(Rec.)` işaretli olsun. Pratik **tradeoff** açıklamasını `label` içine değil `description` alanına yaz. El ile `"Diğer/Other"` ekleme (araç otomatik verir); `preview` yalnızca `multiSelect: false` iken kullan.
   - **Limit bölme:** `AskUserQuestion` çağrı başına 1–4 soru alır (`elicitation` tek soru / tek seçim). Cephe aracın limitini aşıyorsa karar ağacını ilerletmeden aynı cepheyi ardışık formlara böl.
-  - **Fallback:** Yalnızca etkileşimli araç yoksa (headless, API, düz sohbet) ya da çağrı hata verirse aynı formatı düz metinle (`1.`, `A–D`, ilk sırada `(Rec.)` + tradeoff) ver ve bekle.
+  - **Fallback (düz metin):** Yalnızca etkileşimli araç yoksa (headless, API, düz sohbet) ya da çağrı hata verirse düz metin kullan ve bekle. Seçenekleri asla tek paragrafta yan yana yazma; her soruyu numaralı başlık, **her seçeneği ayrı satırda madde** (`- **A)** ...`) olarak yaz ve sorular arasına boş satır koy:
+    ```
+    1. **Konu** *(birden fazla seçebilirsin — çoklu seçimse)*
+       - **A)** Seçenek 1 **(Rec.)** — pratik tradeoff
+       - **B)** Seçenek 2 — pratik tradeoff
+    ```
 - Sonraki turdan önce cevapları bekle.
 - Her turdaki cevaplar ağacı yeniden şekillendirir: yerleşen kararlar netleştirmeyi dışarı iter, onlara bağlı soruları açar. Netleştirmeyi yeniden hesapla, sonraki tura geç.
 - Açık bir soruya bağımlı soru sonraki tura aittir.
