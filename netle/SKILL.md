@@ -1,6 +1,6 @@
 ---
 name: netle
-description: 'Kullanıcı harekete geçmeden önce ne seçeceğini, karar vereceğini, kıyaslayacağını, önceliklendireceğini veya ne önerildiğini sorduğunda kullan — özellikle hedefler, kısıtlar, risk toleransı, yetki veya önkoşullar belirsizse. Önemli kişisel, ticari, ürün, iş akışı ve teknik kararlara uygundur; salt olgu sorularını ve tamamen onaylanmış işleri atla.'
+description: "Karar verme ve yön seçimi seansı (~%80 netlikte durur). Kullanıcı 'netle', 'hangisini seçeyim', 'help me decide', 'compare', 'prioritize', 'recommend' dediğinde veya hedefler, kısıtlar, risk toleransı, yetki ya da önkoşullar belirsizken kullan; salt olgu sorularını ve tamamen onaylanmış işleri atla."
 ---
 
 # Netle
@@ -16,8 +16,10 @@ description: 'Kullanıcı harekete geçmeden önce ne seçeceğini, karar verece
 ## Turu çalıştır
 
 1. Herhangi bir dalın derinine inmeden önce mevcut cephenin tamamını sor.
-2. Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.); sohbetle sessizce değiştirme. Araç soru sayısını veya çoklu seçimi sınırlıyorsa, grafiği ilerletmeden aynı cepheyi ardışık formlara böl. Yalnızca araç yoksa ya da çağrı başarısız olursa numaralı düz metin kullan.
-3. Her karara 2–4 birbirini dışlayan, somut seçenek ver. Önerilen seçeneği ilk sıraya koy, etiket sonuna `(Rec.)` ekle ve pratik tradeoff'unu açıkla. Birden fazla cevap doğru olabiliyorsa çoklu seçimi tercih et. Listelenen seçenekler uymuyorsa serbest yanıtı açık tut.
+2. Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.); araç varken sohbetle sessizce değiştirme. `AskUserQuestion` çağrı başına 1–4 soru alır (`elicitation` tek soru / tek seçim); cephe aracın limitini aşarsa grafiği ilerletmeden ardışık formlara böl. Yalnızca araç yoksa ya da çağrı hata verirse numaralı düz metin kullan.
+3. **Seçim tipi ve kart alanları:**
+   - Birden fazla yanıt geçerliyse (kapsam, kanal, kriter vb.) **`multiSelect: true`** kullan ve seçenekleri birlikte seçilebilir kur; yalnızca tek yön seçilecekse **`multiSelect: false`** ve birbirini dışlayan seçenekler kur.
+   - Her soruda 2–4 somut seçenek ver (`AskUserQuestion` için `header` ≤ 12 karakter; `label` 1–5 kelime, önerilen ilk sırada ve sonunda `(Rec.)`). Pratik **tradeoff** açıklamasını `label` içine değil `description` alanına yaz. El ile `"Diğer/Other"` ekleme (araç otomatik verir); `preview` yalnızca `multiSelect: false` iken kullan.
 4. Kullanıcı yanıtladıktan sonra grafiği güncelle, hangi dalların artık açıldığını belirt ve netliği yeniden değerlendir.
 
 Süreç onayını, o onaya bağlı sorularla birleştirme. Bağımlı kararları sıradan bir ankete dönüştürüp düzleştirme.

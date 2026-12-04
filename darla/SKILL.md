@@ -1,6 +1,6 @@
 ---
 name: darla
-description: 'Darlama seansı: açık kararları tur tur sor, tasarım ağacını oturt, tek parça brief ile bitir. Başka bir ajan brief''ten doğrudan çalışabilmeli.'
+description: "Darlama seansı: açık kararları tur tur sor, tasarım ağacını oturt, tek parça brief ile bitir. Kullanıcı 'darla', 'grill me', 'interview me before building' dediğinde veya belirsiz bir işi uygulamadan önce uçtan uca netleştirmek istediğinde kullan."
 ---
 
 Ortak bir anlayışa varana dek amansızca mülakat yap; sonra bu anlayışı tek bir uygulanabilir briefe dönüştür.
@@ -12,13 +12,12 @@ Görevin ana yönü veya kök kararı henüz seçilmemişse ("ne yapalım, A mı
 Görevi bir tasarım ağacı olarak haritala. Ağaçla tur tur çalış.
 
 - Netleştirme, önkoşulu yerleşmiş açık her karardır.
-- Netleştirmenin tamamını tek turda sor: her soruyu numaralandır, önerdiğin cevabı ver.
-- Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.):
-  - Soru tek cümle, somut.
-  - 2–4 birbirini dışlayan, somut seçenek; önerilen seçeneği ilk sırada ver, etiket sonuna `(Rec.)` ekle ve pratik tradeoff'unu açıkla.
-  - Birden fazla cevap doğru olabiliyorsa çoklu seçimi tercih et.
-  - Araç tek çağrıda soru sayısını veya çoklu seçimi sınırlıyorsa, karar ağacını ilerletmeden aynı cepheyi ardışık formlara böl.
-  - Yalnızca araç yoksa (headless, API, düz sohbet) ya da çağrı başarısız olursa aynı formatı düz metinle (`1.`, `A–D`, ilk sırada `(Rec.)`) ver ve bekle.
+- Netleştirmenin tamamını tek turda sor: açık kalan tüm hazır soruları numaralandır, önerini ver.
+- Soruları mümkünse ortamın etkileşimli soru aracıyla sor (`AskUserQuestion`, `elicitation` vb.); araç varken sohbete düşme:
+  - **Tekli vs çoklu seçim (`multiSelect`):** Kapsam, özellik, kanal, kriter gibi birden fazla cevabın doğru olabileceği sorularda **`multiSelect: true`** kullan ve seçenekleri birlikte seçilebilir yaz. Yalnızca tek yön seçilecekse **`multiSelect: false`** ve birbirini dışlayan seçenekler kur.
+  - **Alan disiplini (`AskUserQuestion`):** `header` en fazla 12 karakter. Her soruda 2–4 seçenek ver; `label` 1–5 kelime kısa kalsın, önerilen ilk sırada ve sonunda `(Rec.)` işaretli olsun. Pratik **tradeoff** açıklamasını `label` içine değil `description` alanına yaz. El ile `"Diğer/Other"` ekleme (araç otomatik verir); `preview` yalnızca `multiSelect: false` iken kullan.
+  - **Limit bölme:** `AskUserQuestion` çağrı başına 1–4 soru alır (`elicitation` tek soru / tek seçim). Cephe aracın limitini aşıyorsa karar ağacını ilerletmeden aynı cepheyi ardışık formlara böl.
+  - **Fallback:** Yalnızca etkileşimli araç yoksa (headless, API, düz sohbet) ya da çağrı hata verirse aynı formatı düz metinle (`1.`, `A–D`, ilk sırada `(Rec.)` + tradeoff) ver ve bekle.
 - Sonraki turdan önce cevapları bekle.
 - Her turdaki cevaplar ağacı yeniden şekillendirir: yerleşen kararlar netleştirmeyi dışarı iter, onlara bağlı soruları açar. Netleştirmeyi yeniden hesapla, sonraki tura geç.
 - Açık bir soruya bağımlı soru sonraki tura aittir.
