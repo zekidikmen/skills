@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-SKILLS=(darla netle)
+SKILLS=(darla netle toparla)
 
 # Craft Agents does not list symlinked skill folders (readdirSync isDirectory check) -> copy real folders
 CRAFT_DIRS=(
@@ -25,8 +25,9 @@ done
 ARCHIVE_DAR="$HOME/Desktop/Archive/Archive 3/dar"
 if [ -d "$ARCHIVE_DAR" ]; then
   rm -f "$ARCHIVE_DAR/darla-v1.md"
-  cp "$ROOT/darla/SKILL.md" "$ARCHIVE_DAR/darla.md"
-  cp "$ROOT/netle/SKILL.md" "$ARCHIVE_DAR/netle.md"
+  for s in "${SKILLS[@]}"; do
+    cp "$ROOT/$s/SKILL.md" "$ARCHIVE_DAR/$s.md"
+  done
   echo "copied -> $ARCHIVE_DAR"
 fi
 
